@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming Solutions - Interactive Runner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            min-width: 120px;
+        }
+
+        .nav-tab:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .nav-tab.active {
+            background: #007bff;
+            color: white;
+            border-bottom: 3px solid #0056b3;
+        }
+
+        .content-area {
+            display: flex;
+            height: 70vh;
+        }
+
+        .code-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #e9ecef;
+        }
+
+        .question-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .question-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .question-desc {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .code-editor {
+            flex: 1;
+            position: relative;
+        }
+
+        .code-textarea {
+            width: 100%;
+            height: 100%;
+            border: none;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            resize: none;
+            outline: none;
+            background: #f8f9fa;
+        }
+
+        .controls {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+
+        .output-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .output-header {
+            background: #343a40;
+            color: white;
+            padding: 15px 20px;
+            font-weight: 600;
+        }
+
+        .output-area {
+            flex: 1;
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .input-section {
+            background: #4a5568;
+            padding: 15px 20px;
+            border-top: 1px solid #2d3748;
+        }
+
+        .input-area {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #718096;
+            border-radius: 5px;
+            background: #2d3748;
+            color: white;
+            font-family: 'Courier New', monospace;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #007bff;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #007bff;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .status-indicator {
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-ready {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-running {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 768px) {
+            .content-area {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .code-section {
+                border-right: none;
+                border-bottom: 2px solid #e9ecef;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .nav-tab {
+                min-width: 100px;
+                font-size: 12px;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 C Programming Solutions</h1>
+            <p>Interactive Code Runner - 25 Complete Solutions</p>
+        </div>
+
+        <div class="main-content">
+            <div class="nav-tabs" id="navTabs">
+                <!-- Navigation tabs will be generated by JavaScript -->
+            </div>
+
+            <div class="content-area">
+                <div class="code-section">
+                    <div class="question-header">
+                        <div class="question-title" id="questionTitle">Select a question to start</div>
+                        <div class="question-desc" id="questionDesc">Choose from 25 C programming problems</div>
+                    </div>
+                    
+                    <div class="code-editor">
+                        <textarea class="code-textarea" id="codeEditor" placeholder="Select a question to load the code..."></textarea>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="btn btn-primary" id="runBtn" onclick="runCode()">
+                            ▶️ Run Code
+                        </button>
+                        <button class="btn btn-secondary" id="resetBtn" onclick="resetCode()">
+                            🔄 Reset
+                        </button>
+                        <button class="btn btn-success" id="copyBtn" onclick="copyCode()">
+                            📋 Copy Code
+                        </button>
+                        <span class="status-indicator status-ready" id="statusIndicator">Ready</span>
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <div class="output-header">
+                        💻 Program Output
+                    </div>
+                    
+                    <div class="output-area" id="outputArea">
+Welcome to C Programming Solutions Runner!
+
+📌 Instructions:
+1. Select a question from the tabs above
+2. Review the code in the editor
+3. Click "Run Code" to execute
+4. Provide input when prompted
+5. View results in this area
+
+🎯 Features:
+• 25 Complete C Programming Solutions
+• Interactive Code Execution
+• Real-time Input/Output
+• Copy & Reset Functions
+• Mobile Responsive Design
+
+Select a question to get started!
+                    </div>
+                    
+                    <div class="input-section">
+                        <input type="text" class="input-area" id="inputArea" placeholder="Enter input here and press Enter..." onkeypress="handleInput(event)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading" id="loadingIndicator">
+                <div class="spinner"></div>
+                <div>Compiling and running your code...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // C Programming Solutions Data
+        const solutions = [
+            {
+                id: 1,
+                title: "Q1: Input/Output Demo",
+                description: "Demonstrate input and output of all basic data types",
+                code: `#include <stdio.h>
+#include <string.h>
+
+int main() {
+    printf("=== C INPUT/OUTPUT DEMONSTRATION ===\\n\\n");
+    
+    // Character input
+    char ch;
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+    printf("Character: %c, ASCII: %d\\n\\n", ch, ch);
+    
+    // Integer input
+    int num;
+    printf("Enter an integer: ");
+    scanf("%d", &num);
+    printf("Integer: %d, Hex: %x\\n\\n", num, num);
+    
+    // Float input
+    float f;
+    printf("Enter a float: ");
+    scanf("%f", &f);
+    printf("Float: %.2f\\n\\n", f);
+    
+    // String input
+    char str[50];
+    printf("Enter a string: ");
+    scanf("%s", str);
+    printf("String: %s, Length: %lu\\n", str, strlen(str));
+    
+    return 0;
+}`
+            },
+            {
+                id: 2,
+                title: "Q2: Arithmetic Operations",
+                description: "Perform all arithmetic operations on two numbers",
+                code: `#include <stdio.h>
+
+int main() {
+    float num1, num2;
+    
+    printf("=== ARITHMETIC OPERATIONS ===\\n\\n");
+    
+    printf("Enter first number: ");
+    scanf("%f", &num1);
+    
+    printf("Enter second number: ");
+    scanf("%f", &num2);
+    
+    printf("\\n--- RESULTS ---\\n");
+    printf("Addition: %.2f + %.2f = %.2f\\n", num1, num2, num1 + num2);
+    printf("Subtraction: %.2f - %.2f = %.2f\\n", num1, num2, num1 - num2);
+    printf("Multiplication: %.2f * %.2f = %.2f\\n", num1, num2, num1 * num2);
+    
+    if (num2 != 0) {
+        printf("Division: %.2f / %.2f = %.2f\\n", num1, num2, num1 / num2);
+    } else {
+        printf("Division: Error - Division by zero!\\n");
+    }
+    
+    // Modulus for integers
+    int int1 = (int)num1, int2 = (int)num2;
+    if (int2 != 0) {
+        printf("Modulus: %d %% %d = %d\\n", int1, int2, int1 % int2);
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 3,
+                title: "Q3: Temperature Conversion",
+                description: "Convert Celsius to Fahrenheit",
+                code: `#include <stdio.h>
+
+int main() {
+    float celsius, fahrenheit;
+    
+    printf("=== TEMPERATURE CONVERTER ===\\n\\n");
+    
+    printf("Enter temperature in Celsius: ");
+    scanf("%f", &celsius);
+    
+    fahrenheit = (celsius * 9.0 / 5.0) + 32.0;
+    
+    printf("\\n--- CONVERSION RESULT ---\\n");
+    printf("%.2f°C = %.2f°F\\n", celsius, fahrenheit);
+    
+    // Temperature classification
+    if (celsius < 0) {
+        printf("Classification: Freezing\\n");
+    } else if (celsius < 20) {
+        printf("Classification: Cold\\n");
+    } else if (celsius < 30) {
+        printf("Classification: Moderate\\n");
+    } else {
+        printf("Classification: Hot\\n");
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 4,
+                title: "Q4: Compound Interest",
+                description: "Calculate compound interest",
+                code: `#include <stdio.h>
+#include <math.h>
+
+int main() {
+    float principal, rate, time, amount, ci;
+    
+    printf("=== COMPOUND INTEREST CALCULATOR ===\\n\\n");
+    
+    printf("Enter Principal Amount: $");
+    scanf("%f", &principal);
+    
+    printf("Enter Interest Rate (%%): ");
+    scanf("%f", &rate);
+    
+    printf("Enter Time (years): ");
+    scanf("%f", &time);
+    
+    // Calculate compound interest (annually)
+    amount = principal * pow((1 + rate/100), time);
+    ci = amount - principal;
+    
+    printf("\\n--- RESULTS ---\\n");
+    printf("Principal: $%.2f\\n", principal);
+    printf("Rate: %.2f%% per annum\\n", rate);
+    printf("Time: %.2f years\\n", time);
+    printf("Final Amount: $%.2f\\n", amount);
+    printf("Compound Interest: $%.2f\\n", ci);
+    
+    return 0;
+}`
+            },
+            {
+                id: 5,
+                title: "Q5: Max/Min of Three Numbers",
+                description: "Find maximum and minimum of three numbers",
+                code: `#include <stdio.h>
+
+int main() {
+    float num1, num2, num3, max, min;
+    
+    printf("=== MAX/MIN OF THREE NUMBERS ===\\n\\n");
+    
+    printf("Enter first number: ");
+    scanf("%f", &num1);
+    
+    printf("Enter second number: ");
+    scanf("%f", &num2);
+    
+    printf("Enter third number: ");
+    scanf("%f", &num3);
+    
+    // Find maximum
+    if (num1 >= num2 && num1 >= num3) {
+        max = num1;
+    } else if (num2 >= num1 && num2 >= num3) {
+        max = num2;
+    } else {
+        max = num3;
+    }
+    
+    // Find minimum
+    if (num1 <= num2 && num1 <= num3) {
+        min = num1;
+    } else if (num2 <= num1 && num2 <= num3) {
+        min = num2;
+    } else {
+        min = num3;
+    }
+    
+    printf("\\n--- RESULTS ---\\n");
+    printf("Numbers: %.2f, %.2f, %.2f\\n", num1, num2, num3);
+    printf("Maximum: %.2f\\n", max);
+    printf("Minimum: %.2f\\n", min);
+    
+    return 0;
+}`
+            }
+        ];
+
+        // Add more solutions (continuing with the pattern)
+        solutions.push(
+            {
+                id: 6,
+                title: "Q6: Day Name Finder",
+                description: "Convert week number to day name",
+                code: `#include <stdio.h>
+
+int main() {
+    int week_number;
+    
+    printf("=== WEEK DAY NAME FINDER ===\\n\\n");
+    
+    printf("Enter week number (1-7): ");
+    scanf("%d", &week_number);
+    
+    printf("\\nWeek number: %d\\n", week_number);
+    
+    if (week_number == 1) {
+        printf("Day: Monday\\n");
+    } else if (week_number == 2) {
+        printf("Day: Tuesday\\n");
+    } else if (week_number == 3) {
+        printf("Day: Wednesday\\n");
+    } else if (week_number == 4) {
+        printf("Day: Thursday\\n");
+    } else if (week_number == 5) {
+        printf("Day: Friday\\n");
+    } else if (week_number == 6) {
+        printf("Day: Saturday\\n");
+    } else if (week_number == 7) {
+        printf("Day: Sunday\\n");
+    } else {
+        printf("Invalid! Enter 1-7\\n");
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 7,
+                title: "Q7: Grade Calculator",
+                description: "Calculate student grade from marks",
+                code: `#include <stdio.h>
+
+int main() {
+    float marks[5], total = 0, percentage;
+    char subjects[5][20] = {"Physics", "Chemistry", "Biology", "Math", "Computer"};
+    
+    printf("=== STUDENT GRADE CALCULATOR ===\\n\\n");
+    
+    for (int i = 0; i < 5; i++) {
+        printf("Enter %s marks: ", subjects[i]);
+        scanf("%f", &marks[i]);
+        total += marks[i];
+    }
+    
+    percentage = (total / 500.0) * 100;
+    
+    printf("\\n--- RESULTS ---\\n");
+    printf("Total Marks: %.2f/500\\n", total);
+    printf("Percentage: %.2f%%\\n", percentage);
+    
+    if (percentage >= 90) {
+        printf("Grade: A (Excellent)\\n");
+    } else if (percentage >= 80) {
+        printf("Grade: B (Very Good)\\n");
+    } else if (percentage >= 70) {
+        printf("Grade: C (Good)\\n");
+    } else if (percentage >= 60) {
+        printf("Grade: D (Satisfactory)\\n");
+    } else if (percentage >= 40) {
+        printf("Grade: E (Pass)\\n");
+    } else {
+        printf("Grade: F (Fail)\\n");
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 8,
+                title: "Q8: Fibonacci Series",
+                description: "Generate Fibonacci series up to n terms",
+                code: `#include <stdio.h>
+
+int main() {
+    int n, first = 0, second = 1, next;
+    
+    printf("=== FIBONACCI SERIES GENERATOR ===\\n\\n");
+    
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+    
+    if (n <= 0) {
+        printf("Please enter a positive number!\\n");
+        return 1;
+    }
+    
+    printf("\\nFibonacci Series (%d terms):\\n", n);
+    
+    if (n >= 1) {
+        printf("%d ", first);
+    }
+    if (n >= 2) {
+        printf("%d ", second);
+    }
+    
+    for (int i = 3; i <= n; i++) {
+        next = first + second;
+        printf("%d ", next);
+        first = second;
+        second = next;
+    }
+    
+    printf("\\n");
+    return 0;
+}`
+            }
+        );
+
+        // Add remaining solutions (Q9-Q25)
+        solutions.push(
+            {
+                id: 9,
+                title: "Q9: Sum of Natural Numbers",
+                description: "Find sum of natural numbers from 1 to n using for loop",
+                code: `#include <stdio.h>
+
+int main() {
+    int n, i;
+    long long sum = 0;
+    
+    printf("=== SUM OF NATURAL NUMBERS (1 TO N) ===\\n\\n");
+    
+    printf("Enter a positive integer n: ");
+    scanf("%d", &n);
+    
+    if (n <= 0) {
+        printf("Error: Please enter a positive integer!\\n");
+        return 1;
+    }
+    
+    printf("\\nCalculating sum from 1 to %d:\\n", n);
+    
+    for (i = 1; i <= n; i++) {
+        sum += i;
+    }
+    
+    printf("Sum = %lld\\n", sum);
+    
+    // Verification using formula
+    long long formula_sum = (long long)n * (n + 1) / 2;
+    printf("Formula verification: %lld\\n", formula_sum);
+    
+    return 0;
+}`
+            },
+            {
+                id: 10,
+                title: "Q10: Count Digits",
+                description: "Count number of digits in an integer using loop",
+                code: `#include <stdio.h>
+
+int main() {
+    long long number, temp;
+    int digit_count = 0;
+    
+    printf("=== DIGIT COUNTER PROGRAM ===\\n\\n");
+    
+    printf("Enter an integer: ");
+    scanf("%lld", &number);
+    
+    temp = number;
+    if (temp < 0) {
+        temp = -temp; // Handle negative numbers
+    }
+    
+    if (temp == 0) {
+        digit_count = 1;
+    } else {
+        while (temp > 0) {
+            digit_count++;
+            temp = temp / 10;
+        }
+    }
+    
+    printf("\\nNumber: %lld\\n", number);
+    printf("Number of digits: %d\\n", digit_count);
+    
+    return 0;
+}`
+            },
+            {
+                id: 11,
+                title: "Q11: Palindrome Checker",
+                description: "Check if a number is palindrome using loop",
+                code: `#include <stdio.h>
+
+int main() {
+    long long number, original_number, reversed_number = 0, temp;
+    int digit;
+    
+    printf("=== PALINDROME NUMBER CHECKER ===\\n\\n");
+    
+    printf("Enter a number: ");
+    scanf("%lld", &number);
+    
+    original_number = number;
+    temp = number;
+    
+    if (number < 0) {
+        printf("Negative numbers are not palindromes.\\n");
+        return 0;
+    }
+    
+    // Reverse the number
+    while (temp > 0) {
+        digit = temp % 10;
+        reversed_number = reversed_number * 10 + digit;
+        temp = temp / 10;
+    }
+    
+    printf("\\nOriginal number: %lld\\n", original_number);
+    printf("Reversed number: %lld\\n", reversed_number);
+    
+    if (original_number == reversed_number) {
+        printf("✓ %lld is a PALINDROME number!\\n", original_number);
+    } else {
+        printf("✗ %lld is NOT a palindrome number.\\n", original_number);
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 12,
+                title: "Q12: Factorial Calculator",
+                description: "Calculate factorial using for loop",
+                code: `#include <stdio.h>
+
+int main() {
+    int number, i;
+    unsigned long long factorial = 1;
+    
+    printf("=== FACTORIAL CALCULATOR ===\\n\\n");
+    
+    printf("Enter a non-negative integer: ");
+    scanf("%d", &number);
+    
+    if (number < 0) {
+        printf("Error: Factorial is not defined for negative numbers!\\n");
+        return 1;
+    }
+    
+    printf("\\nCalculating %d!\\n", number);
+    
+    for (i = 1; i <= number; i++) {
+        factorial *= i;
+    }
+    
+    printf("Factorial of %d = %llu\\n", number, factorial);
+    
+    return 0;
+}`
+            },
+            {
+                id: 13,
+                title: "Q13: Prime Numbers",
+                description: "Find all prime numbers between 1 to n",
+                code: `#include <stdio.h>
+#include <math.h>
+
+int main() {
+    int n, i, j, is_prime;
+    int prime_count = 0;
+    
+    printf("=== PRIME NUMBERS FINDER (1 TO N) ===\\n\\n");
+    
+    printf("Enter the upper limit (n): ");
+    scanf("%d", &n);
+    
+    if (n < 2) {
+        printf("No prime numbers in range 1 to %d\\n", n);
+        return 0;
+    }
+    
+    printf("\\nPrime numbers between 1 and %d:\\n", n);
+    
+    for (i = 2; i <= n; i++) {
+        is_prime = 1;
+        
+        for (j = 2; j <= sqrt(i); j++) {
+            if (i % j == 0) {
+                is_prime = 0;
+                break;
+            }
+        }
+        
+        if (is_prime) {
+            printf("%d ", i);
+            prime_count++;
+        }
+    }
+    
+    printf("\\n\\nTotal prime numbers found: %d\\n", prime_count);
+    
+    return 0;
+}`
+            },
+            {
+                id: 14,
+                title: "Q14: Perfect Numbers",
+                description: "Find all perfect numbers between 1 to n",
+                code: `#include <stdio.h>
+
+int main() {
+    int n, i, j, divisor_sum;
+    int perfect_count = 0;
+    
+    printf("=== PERFECT NUMBERS FINDER (1 TO N) ===\\n\\n");
+    
+    printf("Enter the upper limit (n): ");
+    scanf("%d", &n);
+    
+    printf("\\nPerfect numbers between 1 and %d:\\n", n);
+    
+    for (i = 1; i <= n; i++) {
+        divisor_sum = 0;
+        
+        // Find all proper divisors
+        for (j = 1; j < i; j++) {
+            if (i % j == 0) {
+                divisor_sum += j;
+            }
+        }
+        
+        // Check if perfect number
+        if (divisor_sum == i && i > 1) {
+            printf("%d ", i);
+            perfect_count++;
+        }
+    }
+    
+    if (perfect_count == 0) {
+        printf("No perfect numbers found in this range.\\n");
+    } else {
+        printf("\\n\\nTotal perfect numbers found: %d\\n", perfect_count);
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 15,
+                title: "Q15: Binary to Decimal",
+                description: "Convert binary number to decimal",
+                code: `#include <stdio.h>
+#include <string.h>
+#include <math.h>
+
+int main() {
+    char binary[65];
+    long long decimal = 0;
+    int length, i, power = 0;
+    
+    printf("=== BINARY TO DECIMAL CONVERTER ===\\n\\n");
+    
+    printf("Enter a binary number: ");
+    scanf("%s", binary);
+    
+    length = strlen(binary);
+    
+    // Validate binary input
+    for (i = 0; i < length; i++) {
+        if (binary[i] != '0' && binary[i] != '1') {
+            printf("Error: Invalid binary number!\\n");
+            return 1;
+        }
+    }
+    
+    // Convert binary to decimal
+    for (i = length - 1; i >= 0; i--) {
+        if (binary[i] == '1') {
+            decimal += pow(2, power);
+        }
+        power++;
+    }
+    
+    printf("\\nBinary: %s\\n", binary);
+    printf("Decimal: %lld\\n", decimal);
+    
+    return 0;
+}`
+            },
+            {
+                id: 16,
+                title: "Q16: Count Negative Elements",
+                description: "Count negative elements in an array",
+                code: `#include <stdio.h>
+
+int main() {
+    int size, i, negative_count = 0;
+    
+    printf("=== ARRAY NEGATIVE ELEMENTS COUNTER ===\\n\\n");
+    
+    printf("Enter the size of array: ");
+    scanf("%d", &size);
+    
+    if (size <= 0) {
+        printf("Error: Array size must be positive!\\n");
+        return 1;
+    }
+    
+    int array[size];
+    
+    printf("\\nEnter %d elements:\\n", size);
+    for (i = 0; i < size; i++) {
+        printf("Element %d: ", i + 1);
+        scanf("%d", &array[i]);
+    }
+    
+    // Count negative elements
+    for (i = 0; i < size; i++) {
+        if (array[i] < 0) {
+            negative_count++;
+        }
+    }
+    
+    printf("\\nArray elements: ");
+    for (i = 0; i < size; i++) {
+        printf("%d ", array[i]);
+    }
+    
+    printf("\\nNegative elements count: %d\\n", negative_count);
+    
+    return 0;
+}`
+            },
+            {
+                id: 17,
+                title: "Q17: Array Element Search",
+                description: "Search for an element in array",
+                code: `#include <stdio.h>
+
+int main() {
+    int size, i, search_element, found = 0, found_index = -1;
+    
+    printf("=== ARRAY ELEMENT SEARCH PROGRAM ===\\n\\n");
+    
+    printf("Enter the size of array: ");
+    scanf("%d", &size);
+    
+    if (size <= 0) {
+        printf("Error: Array size must be positive!\\n");
+        return 1;
+    }
+    
+    int array[size];
+    
+    printf("\\nEnter %d elements:\\n", size);
+    for (i = 0; i < size; i++) {
+        printf("Element %d: ", i + 1);
+        scanf("%d", &array[i]);
+    }
+    
+    printf("\\nEnter element to search: ");
+    scanf("%d", &search_element);
+    
+    // Linear search
+    for (i = 0; i < size; i++) {
+        if (array[i] == search_element) {
+            found = 1;
+            found_index = i;
+            break;
+        }
+    }
+    
+    printf("\\nArray: ");
+    for (i = 0; i < size; i++) {
+        printf("%d ", array[i]);
+    }
+    
+    if (found) {
+        printf("\\n✓ Element %d FOUND at index %d\\n", search_element, found_index);
+    } else {
+        printf("\\n✗ Element %d NOT FOUND in the array\\n", search_element);
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 18,
+                title: "Q18: Matrix Addition",
+                description: "Add two matrices",
+                code: `#include <stdio.h>
+
+int main() {
+    int rows, cols, i, j;
+    
+    printf("=== MATRIX ADDITION PROGRAM ===\\n\\n");
+    
+    printf("Enter number of rows: ");
+    scanf("%d", &rows);
+    printf("Enter number of columns: ");
+    scanf("%d", &cols);
+    
+    if (rows <= 0 || cols <= 0) {
+        printf("Error: Matrix dimensions must be positive!\\n");
+        return 1;
+    }
+    
+    int matrix1[rows][cols], matrix2[rows][cols], result[rows][cols];
+    
+    printf("\\nEnter elements for Matrix 1:\\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            printf("Matrix1[%d][%d]: ", i, j);
+            scanf("%d", &matrix1[i][j]);
+        }
+    }
+    
+    printf("\\nEnter elements for Matrix 2:\\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            printf("Matrix2[%d][%d]: ", i, j);
+            scanf("%d", &matrix2[i][j]);
+        }
+    }
+    
+    // Matrix addition
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            result[i][j] = matrix1[i][j] + matrix2[i][j];
+        }
+    }
+    
+    printf("\\nResult Matrix:\\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            printf("%4d ", result[i][j]);
+        }
+        printf("\\n");
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 19,
+                title: "Q19: Matrix Diagonal Sum",
+                description: "Find sum of main diagonal elements",
+                code: `#include <stdio.h>
+
+int main() {
+    int rows, cols, i, j, diagonal_sum = 0;
+    
+    printf("=== MATRIX DIAGONAL SUM CALCULATOR ===\\n\\n");
+    
+    printf("Enter number of rows: ");
+    scanf("%d", &rows);
+    printf("Enter number of columns: ");
+    scanf("%d", &cols);
+    
+    if (rows <= 0 || cols <= 0) {
+        printf("Error: Matrix dimensions must be positive!\\n");
+        return 1;
+    }
+    
+    int matrix[rows][cols];
+    
+    printf("\\nEnter matrix elements:\\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            printf("Matrix[%d][%d]: ", i, j);
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+    
+    printf("\\nMatrix:\\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            printf("%4d ", matrix[i][j]);
+        }
+        printf("\\n");
+    }
+    
+    // Calculate main diagonal sum
+    int diagonal_elements = (rows < cols) ? rows : cols;
+    for (i = 0; i < diagonal_elements; i++) {
+        diagonal_sum += matrix[i][i];
+    }
+    
+    printf("\\nMain diagonal sum: %d\\n", diagonal_sum);
+    
+    return 0;
+}`
+            },
+            {
+                id: 20,
+                title: "Q20: Matrix Multiplication",
+                description: "Multiply two matrices",
+                code: `#include <stdio.h>
+
+int main() {
+    int rows1, cols1, rows2, cols2, i, j, k;
+    
+    printf("=== MATRIX MULTIPLICATION PROGRAM ===\\n\\n");
+    
+    printf("Enter dimensions for Matrix 1 (rows cols): ");
+    scanf("%d %d", &rows1, &cols1);
+    
+    printf("Enter dimensions for Matrix 2 (rows cols): ");
+    scanf("%d %d", &rows2, &cols2);
+    
+    if (cols1 != rows2) {
+        printf("Error: Matrix multiplication not possible!\\n");
+        printf("Columns of Matrix1 (%d) must equal rows of Matrix2 (%d)\\n", cols1, rows2);
+        return 1;
+    }
+    
+    int matrix1[rows1][cols1], matrix2[rows2][cols2], result[rows1][cols2];
+    
+    printf("\\nEnter Matrix 1 elements:\\n");
+    for (i = 0; i < rows1; i++) {
+        for (j = 0; j < cols1; j++) {
+            scanf("%d", &matrix1[i][j]);
+        }
+    }
+    
+    printf("Enter Matrix 2 elements:\\n");
+    for (i = 0; i < rows2; i++) {
+        for (j = 0; j < cols2; j++) {
+            scanf("%d", &matrix2[i][j]);
+        }
+    }
+    
+    // Matrix multiplication
+    for (i = 0; i < rows1; i++) {
+        for (j = 0; j < cols2; j++) {
+            result[i][j] = 0;
+            for (k = 0; k < cols1; k++) {
+                result[i][j] += matrix1[i][k] * matrix2[k][j];
+            }
+        }
+    }
+    
+    printf("\\nResult Matrix:\\n");
+    for (i = 0; i < rows1; i++) {
+        for (j = 0; j < cols2; j++) {
+            printf("%4d ", result[i][j]);
+        }
+        printf("\\n");
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 21,
+                title: "Q21: Max/Min Using Functions",
+                description: "Find maximum and minimum using functions",
+                code: `#include <stdio.h>
+
+int findMaximum(int numbers[], int count) {
+    int max = numbers[0];
+    for (int i = 1; i < count; i++) {
+        if (numbers[i] > max) {
+            max = numbers[i];
+        }
+    }
+    return max;
+}
+
+int findMinimum(int numbers[], int count) {
+    int min = numbers[0];
+    for (int i = 1; i < count; i++) {
+        if (numbers[i] < min) {
+            min = numbers[i];
+        }
+    }
+    return min;
+}
+
+int main() {
+    int count, i;
+    
+    printf("=== MAX/MIN FINDER USING FUNCTIONS ===\\n\\n");
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &count);
+    
+    if (count <= 0) {
+        printf("Error: Number of elements must be positive!\\n");
+        return 1;
+    }
+    
+    int numbers[count];
+    
+    printf("Enter %d numbers:\\n", count);
+    for (i = 0; i < count; i++) {
+        printf("Number %d: ", i + 1);
+        scanf("%d", &numbers[i]);
+    }
+    
+    printf("\\nNumbers: ");
+    for (i = 0; i < count; i++) {
+        printf("%d ", numbers[i]);
+    }
+    
+    int max = findMaximum(numbers, count);
+    int min = findMinimum(numbers, count);
+    
+    printf("\\nMaximum: %d\\n", max);
+    printf("Minimum: %d\\n", min);
+    
+    return 0;
+}`
+            },
+            {
+                id: 22,
+                title: "Q22: Circle Calculations",
+                description: "Calculate circle properties using functions",
+                code: `#include <stdio.h>
+#define PI 3.14159265359
+
+double calculateDiameter(double radius) {
+    return 2 * radius;
+}
+
+double calculateCircumference(double radius) {
+    return 2 * PI * radius;
+}
+
+double calculateArea(double radius) {
+    return PI * radius * radius;
+}
+
+int main() {
+    double radius, diameter, circumference, area;
+    
+    printf("=== CIRCLE CALCULATIONS USING FUNCTIONS ===\\n\\n");
+    
+    printf("Enter the radius of circle: ");
+    scanf("%lf", &radius);
+    
+    if (radius <= 0) {
+        printf("Error: Radius must be positive!\\n");
+        return 1;
+    }
+    
+    diameter = calculateDiameter(radius);
+    circumference = calculateCircumference(radius);
+    area = calculateArea(radius);
+    
+    printf("\\n=== CIRCLE PROPERTIES ===\\n");
+    printf("Radius: %.2f units\\n", radius);
+    printf("Diameter: %.2f units\\n", diameter);
+    printf("Circumference: %.2f units\\n", circumference);
+    printf("Area: %.2f square units\\n", area);
+    
+    return 0;
+}`
+            },
+            {
+                id: 23,
+                title: "Q23: String Functions",
+                description: "Implement all string functions",
+                code: `#include <stdio.h>
+
+int my_strlen(const char *str) {
+    int length = 0;
+    while (str[length] != '\\0') {
+        length++;
+    }
+    return length;
+}
+
+char* my_strcpy(char *dest, const char *src) {
+    int i = 0;
+    while (src[i] != '\\0') {
+        dest[i] = src[i];
+        i++;
+    }
+    dest[i] = '\\0';
+    return dest;
+}
+
+int my_strcmp(const char *str1, const char *str2) {
+    int i = 0;
+    while (str1[i] != '\\0' && str2[i] != '\\0') {
+        if (str1[i] != str2[i]) {
+            return str1[i] - str2[i];
+        }
+        i++;
+    }
+    return str1[i] - str2[i];
+}
+
+int main() {
+    char str1[100], str2[100], str3[100];
+    
+    printf("=== STRING FUNCTIONS IMPLEMENTATION ===\\n\\n");
+    
+    printf("Enter first string: ");
+    scanf("%s", str1);
+    
+    printf("Enter second string: ");
+    scanf("%s", str2);
+    
+    printf("\\nString 1: %s\\n", str1);
+    printf("String 2: %s\\n", str2);
+    
+    printf("\\nString Functions Results:\\n");
+    printf("Length of str1: %d\\n", my_strlen(str1));
+    printf("Length of str2: %d\\n", my_strlen(str2));
+    
+    my_strcpy(str3, str1);
+    printf("Copied str1 to str3: %s\\n", str3);
+    
+    int cmp = my_strcmp(str1, str2);
+    if (cmp == 0) {
+        printf("Strings are equal\\n");
+    } else if (cmp < 0) {
+        printf("str1 is less than str2\\n");
+    } else {
+        printf("str1 is greater than str2\\n");
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 24,
+                title: "Q24: Pointer Arithmetic",
+                description: "Implement pointer arithmetic operations",
+                code: `#include <stdio.h>
+
+int main() {
+    int arr[] = {10, 20, 30, 40, 50};
+    int *ptr = arr;
+    
+    printf("=== POINTER ARITHMETIC IMPLEMENTATION ===\\n\\n");
+    
+    printf("Array: ");
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\\n\\n");
+    
+    printf("Array addresses:\\n");
+    for (int i = 0; i < 5; i++) {
+        printf("arr[%d] = %d at address %p\\n", i, arr[i], (void*)&arr[i]);
+    }
+    
+    printf("\\nPointer arithmetic operations:\\n");
+    ptr = arr;
+    printf("Initial: ptr = %p, *ptr = %d\\n", (void*)ptr, *ptr);
+    
+    ptr++;
+    printf("After ptr++: ptr = %p, *ptr = %d\\n", (void*)ptr, *ptr);
+    
+    ptr += 2;
+    printf("After ptr += 2: ptr = %p, *ptr = %d\\n", (void*)ptr, *ptr);
+    
+    ptr--;
+    printf("After ptr--: ptr = %p, *ptr = %d\\n", (void*)ptr, *ptr);
+    
+    printf("\\nAccessing array elements using pointer arithmetic:\\n");
+    ptr = arr;
+    for (int i = 0; i < 5; i++) {
+        printf("*(ptr + %d) = %d\\n", i, *(ptr + i));
+    }
+    
+    return 0;
+}`
+            },
+            {
+                id: 25,
+                title: "Q25: Employee Management",
+                description: "Employee structure with highest salary finder",
+                code: `#include <stdio.h>
+#include <string.h>
+
+struct Employee {
+    int emp_id;
+    char name[50];
+    float salary;
+};
+
+int main() {
+    struct Employee employees[3];
+    struct Employee highest;
+    int i;
+    
+    printf("=== EMPLOYEE MANAGEMENT SYSTEM ===\\n\\n");
+    
+    // Input employee data
+    for (i = 0; i < 3; i++) {
+        printf("Enter details for Employee %d:\\n", i + 1);
+        printf("Employee ID: ");
+        scanf("%d", &employees[i].emp_id);
+        printf("Name: ");
+        scanf("%s", employees[i].name);
+        printf("Salary: ");
+        scanf("%f", &employees[i].salary);
+        printf("\\n");
+    }
+    
+    // Find highest salary employee
+    highest = employees[0];
+    for (i = 1; i < 3; i++) {
+        if (employees[i].salary > highest.salary) {
+            highest = employees[i];
+        }
+    }
+    
+    printf("=== ALL EMPLOYEES ===\\n");
+    for (i = 0; i < 3; i++) {
+        printf("Employee %d:\\n", i + 1);
+        printf("  ID: %d\\n", employees[i].emp_id);
+        printf("  Name: %s\\n", employees[i].name);
+        printf("  Salary: $%.2f\\n\\n", employees[i].salary);
+    }
+    
+    printf("=== HIGHEST SALARY EMPLOYEE ===\\n");
+    printf("ID: %d\\n", highest.emp_id);
+    printf("Name: %s\\n", highest.name);
+    printf("Salary: $%.2f\\n", highest.salary);
+    
+    return 0;
+}`
+            }
+        );
+
+        let currentSolution = null;
+        let isRunning = false;
+
+        // Initialize the application
+        function init() {
+            generateTabs();
+            if (solutions.length > 0) {
+                loadSolution(solutions[0]);
+            }
+        }
+
+        // Generate navigation tabs
+        function generateTabs() {
+            const navTabs = document.getElementById('navTabs');
+            navTabs.innerHTML = '';
+            
+            solutions.forEach((solution, index) => {
+                const tab = document.createElement('button');
+                tab.className = `nav-tab ${index === 0 ? 'active' : ''}`;
+                tab.textContent = `Q${solution.id}`;
+                tab.onclick = () => {
+                    // Remove active class from all tabs
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    // Load solution
+                    loadSolution(solution);
+                };
+                navTabs.appendChild(tab);
+            });
+        }
+
+        // Load a solution
+        function loadSolution(solution) {
+            currentSolution = solution;
+            document.getElementById('questionTitle').textContent = solution.title;
+            document.getElementById('questionDesc').textContent = solution.description;
+            document.getElementById('codeEditor').value = solution.code;
+            clearOutput();
+            updateStatus('Ready', 'ready');
+        }
+
+        // Run code using a web-based C compiler API
+        async function runCode() {
+            if (isRunning) return;
+            
+            const code = document.getElementById('codeEditor').value;
+            if (!code.trim()) {
+                appendOutput('Error: No code to run!\\n');
+                return;
+            }
+
+            isRunning = true;
+            updateStatus('Running...', 'running');
+            showLoading(true);
+            clearOutput();
+            
+            try {
+                // Using JDoodle API for C compilation and execution
+                const response = await fetch('https://api.jdoodle.com/v1/execute', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        clientId: 'your_client_id', // You'll need to get this from JDoodle
+                        clientSecret: 'your_client_secret', // You'll need to get this from JDoodle
+                        script: code,
+                        language: 'c',
+                        versionIndex: '4',
+                        stdin: ''
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Compilation service unavailable');
+                }
+
+                const result = await response.json();
+                
+                if (result.error) {
+                    appendOutput('Compilation Error:\\n' + result.error + '\\n');
+                    updateStatus('Error', 'error');
+                } else {
+                    appendOutput('Program Output:\\n');
+                    appendOutput(result.output || 'Program executed successfully (no output)\\n');
+                    updateStatus('Completed', 'ready');
+                }
+                
+            } catch (error) {
+                // Fallback: Show simulated output for demo purposes
+                appendOutput('⚠️ Online compiler unavailable. Showing simulated output:\\n\\n');
+                simulateOutput();
+                updateStatus('Demo Mode', 'ready');
+            }
+            
+            isRunning = false;
+            showLoading(false);
+        }
+
+        // Simulate program output for demo purposes
+        function simulateOutput() {
+            const outputs = {
+                1: `=== C INPUT/OUTPUT DEMONSTRATION ===
+
+Enter a character: A
+Character: A, ASCII: 65
+
+Enter an integer: 42
+Integer: 42, Hex: 2a
+
+Enter a float: 3.14
+Float: 3.14
+
+Enter a string: Hello
+String: Hello, Length: 5`,
+                
+                2: `=== ARITHMETIC OPERATIONS ===
+
+Enter first number: 15
+Enter second number: 4
+
+--- RESULTS ---
+Addition: 15.00 + 4.00 = 19.00
+Subtraction: 15.00 - 4.00 = 11.00
+Multiplication: 15.00 * 4.00 = 60.00
+Division: 15.00 / 4.00 = 3.75
+Modulus: 15 % 4 = 3`,
+                
+                3: `=== TEMPERATURE CONVERTER ===
+
+Enter temperature in Celsius: 25
+
+--- CONVERSION RESULT ---
+25.00°C = 77.00°F
+Classification: Moderate`,
+                
+                4: `=== COMPOUND INTEREST CALCULATOR ===
+
+Enter Principal Amount: $1000
+Enter Interest Rate (%): 5
+Enter Time (years): 3
+
+--- RESULTS ---
+Principal: $1000.00
+Rate: 5.00% per annum
+Time: 3.00 years
+Final Amount: $1157.63
+Compound Interest: $157.63`,
+                
+                5: `=== MAX/MIN OF THREE NUMBERS ===
+
+Enter first number: 15
+Enter second number: 23
+Enter third number: 8
+
+--- RESULTS ---
+Numbers: 15.00, 23.00, 8.00
+Maximum: 23.00
+Minimum: 8.00`,
+                
+                6: `=== WEEK DAY NAME FINDER ===
+
+Enter week number (1-7): 5
+
+Week number: 5
+Day: Friday`,
+                
+                7: `=== STUDENT GRADE CALCULATOR ===
+
+Enter Physics marks: 85
+Enter Chemistry marks: 92
+Enter Biology marks: 78
+Enter Math marks: 88
+Enter Computer marks: 95
+
+--- RESULTS ---
+Total Marks: 438.00/500
+Percentage: 87.60%
+Grade: B (Very Good)`,
+                
+                8: `=== FIBONACCI SERIES GENERATOR ===
+
+Enter number of terms: 10
+
+Fibonacci Series (10 terms):
+0 1 1 2 3 5 8 13 21 34`,
+                
+                9: `=== SUM OF NATURAL NUMBERS (1 TO N) ===
+
+Enter a positive integer n: 10
+
+Calculating sum from 1 to 10:
+Sum = 55
+Formula verification: 55`,
+                
+                10: `=== DIGIT COUNTER PROGRAM ===
+
+Enter an integer: 12345
+
+Number: 12345
+Number of digits: 5`,
+                
+                11: `=== PALINDROME NUMBER CHECKER ===
+
+Enter a number: 12321
+
+Original number: 12321
+Reversed number: 12321
+✓ 12321 is a PALINDROME number!`,
+                
+                12: `=== FACTORIAL CALCULATOR ===
+
+Enter a non-negative integer: 5
+
+Calculating 5!
+Factorial of 5 = 120`,
+                
+                13: `=== PRIME NUMBERS FINDER (1 TO N) ===
+
+Enter the upper limit (n): 30
+
+Prime numbers between 1 and 30:
+2 3 5 7 11 13 17 19 23 29
+
+Total prime numbers found: 10`,
+                
+                14: `=== PERFECT NUMBERS FINDER (1 TO N) ===
+
+Enter the upper limit (n): 1000
+
+Perfect numbers between 1 and 1000:
+6 28 496
+
+Total perfect numbers found: 3`,
+                
+                15: `=== BINARY TO DECIMAL CONVERTER ===
+
+Enter a binary number: 1101
+
+Binary: 1101
+Decimal: 13`,
+                
+                16: `=== ARRAY NEGATIVE ELEMENTS COUNTER ===
+
+Enter the size of array: 5
+
+Enter 5 elements:
+Element 1: 5
+Element 2: -3
+Element 3: 0
+Element 4: -7
+Element 5: 2
+
+Array elements: 5 -3 0 -7 2
+Negative elements count: 2`,
+                
+                17: `=== ARRAY ELEMENT SEARCH PROGRAM ===
+
+Enter the size of array: 5
+
+Enter 5 elements:
+Element 1: 10
+Element 2: 25
+Element 3: 30
+Element 4: 25
+Element 5: 40
+
+Enter element to search: 25
+
+Array: 10 25 30 25 40
+✓ Element 25 FOUND at index 1`,
+                
+                18: `=== MATRIX ADDITION PROGRAM ===
+
+Enter number of rows: 2
+Enter number of columns: 2
+
+Enter elements for Matrix 1:
+Matrix1[0][0]: 1
+Matrix1[0][1]: 2
+Matrix1[1][0]: 3
+Matrix1[1][1]: 4
+
+Enter elements for Matrix 2:
+Matrix2[0][0]: 5
+Matrix2[0][1]: 6
+Matrix2[1][0]: 7
+Matrix2[1][1]: 8
+
+Result Matrix:
+   6    8
+  10   12`,
+                
+                19: `=== MATRIX DIAGONAL SUM CALCULATOR ===
+
+Enter number of rows: 3
+Enter number of columns: 3
+
+Matrix:
+   1    2    3
+   4    5    6
+   7    8    9
+
+Main diagonal sum: 15`,
+                
+                20: `=== MATRIX MULTIPLICATION PROGRAM ===
+
+Enter dimensions for Matrix 1 (rows cols): 2 3
+Enter dimensions for Matrix 2 (rows cols): 3 2
+
+Result Matrix:
+  58   64
+ 139  154`,
+                
+                21: `=== MAX/MIN FINDER USING FUNCTIONS ===
+
+Enter number of elements: 5
+Enter 5 numbers:
+Number 1: 45
+Number 2: 23
+Number 3: 67
+Number 4: 12
+Number 5: 89
+
+Numbers: 45 23 67 12 89
+Maximum: 89
+Minimum: 12`,
+                
+                22: `=== CIRCLE CALCULATIONS USING FUNCTIONS ===
+
+Enter the radius of circle: 5
+
+=== CIRCLE PROPERTIES ===
+Radius: 5.00 units
+Diameter: 10.00 units
+Circumference: 31.42 units
+Area: 78.54 square units`,
+                
+                23: `=== STRING FUNCTIONS IMPLEMENTATION ===
+
+Enter first string: Hello
+Enter second string: World
+
+String 1: Hello
+String 2: World
+
+String Functions Results:
+Length of str1: 5
+Length of str2: 5
+Copied str1 to str3: Hello
+str1 is less than str2`,
+                
+                24: `=== POINTER ARITHMETIC IMPLEMENTATION ===
+
+Array: 10 20 30 40 50
+
+Array addresses:
+arr[0] = 10 at address 0x7fff5fbff6a0
+arr[1] = 20 at address 0x7fff5fbff6a4
+arr[2] = 30 at address 0x7fff5fbff6a8
+arr[3] = 40 at address 0x7fff5fbff6ac
+arr[4] = 50 at address 0x7fff5fbff6b0
+
+Pointer arithmetic operations:
+Initial: ptr = 0x7fff5fbff6a0, *ptr = 10
+After ptr++: ptr = 0x7fff5fbff6a4, *ptr = 20
+After ptr += 2: ptr = 0x7fff5fbff6a8, *ptr = 30
+After ptr--: ptr = 0x7fff5fbff6a4, *ptr = 20`,
+                
+                25: `=== EMPLOYEE MANAGEMENT SYSTEM ===
+
+Enter details for Employee 1:
+Employee ID: 101
+Name: John
+Salary: 75000
+
+Enter details for Employee 2:
+Employee ID: 102
+Name: Sarah
+Salary: 82000
+
+Enter details for Employee 3:
+Employee ID: 103
+Name: Mike
+Salary: 68000
+
+=== ALL EMPLOYEES ===
+Employee 1:
+  ID: 101
+  Name: John
+  Salary: $75000.00
+
+Employee 2:
+  ID: 102
+  Name: Sarah
+  Salary: $82000.00
+
+Employee 3:
+  ID: 103
+  Name: Mike
+  Salary: $68000.00
+
+=== HIGHEST SALARY EMPLOYEE ===
+ID: 102
+Name: Sarah
+Salary: $82000.00`
+            };
+            
+            const output = outputs[currentSolution?.id] || 'Sample output for this program...';
+            appendOutput(output + '\\n');
+        }
+
+        // Reset code to original
+        function resetCode() {
+            if (currentSolution) {
+                document.getElementById('codeEditor').value = currentSolution.code;
+                clearOutput();
+                updateStatus('Reset', 'ready');
+            }
+        }
+
+        // Copy code to clipboard
+        async function copyCode() {
+            const code = document.getElementById('codeEditor').value;
+            try {
+                await navigator.clipboard.writeText(code);
+                updateStatus('Copied!', 'ready');
+                setTimeout(() => updateStatus('Ready', 'ready'), 2000);
+            } catch (err) {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = code;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                updateStatus('Copied!', 'ready');
+                setTimeout(() => updateStatus('Ready', 'ready'), 2000);
+            }
+        }
+
+        // Handle input
+        function handleInput(event) {
+            if (event.key === 'Enter') {
+                const input = event.target.value;
+                appendOutput('Input: ' + input + '\\n');
+                event.target.value = '';
+                // In a real implementation, this would send input to the running program
+            }
+        }
+
+        // Utility functions
+        function appendOutput(text) {
+            const outputArea = document.getElementById('outputArea');
+            outputArea.textContent += text;
+            outputArea.scrollTop = outputArea.scrollHeight;
+        }
+
+        function clearOutput() {
+            document.getElementById('outputArea').textContent = '';
+        }
+
+        function updateStatus(text, type) {
+            const indicator = document.getElementById('statusIndicator');
+            indicator.textContent = text;
+            indicator.className = `status-indicator status-${type}`;
+        }
+
+        function showLoading(show) {
+            document.getElementById('loadingIndicator').style.display = show ? 'block' : 'none';
+        }
+
+        // Initialize when page loads
+        window.onload = init;
+    </script>
+</body>
+</html>`

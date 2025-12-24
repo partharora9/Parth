@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "brave-search": {
+      "command": "uvx",
+      "args": ["mcp-server-brave-search"],
+      "env": {
+        "BRAVE_API_KEY": ""
+      },
+      "disabled": true
+    },
+    "filesystem": {
+      "command": "uvx",
+      "args": ["mcp-server-filesystem", "--allowed-dirs", "C:\\Users\\parth\\Documents"],
+      "disabled": false,
+      "autoApprove": ["read_file", "write_file", "list_directory"]
+    }
+  }
+}

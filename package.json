@@ -1,0 +1,34 @@
+{
+  "name": "c-programming-solutions",
+  "version": "1.0.0",
+  "description": "Interactive C Programming Solutions Runner - 25 Complete Programs",
+  "main": "C_Programming_Solutions.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Static site - no build needed'",
+    "start": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "c-programming",
+    "programming-solutions",
+    "interactive-runner",
+    "educational",
+    "coding-examples",
+    "algorithms",
+    "data-structures"
+  ],
+  "author": "C Programming Solutions",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/c-programming-solutions.git"
+  },
+  "homepage": "https://c-programming-solutions.vercel.app",
+  "devDependencies": {
+    "vercel": "^32.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0"
+  }
+}
